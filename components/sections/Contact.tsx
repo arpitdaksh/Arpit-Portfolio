@@ -79,7 +79,7 @@ export default function Contact() {
               </div>
               <div className="overflow-hidden">
                 <h4 className="text-xs text-textMuted uppercase tracking-wider font-semibold mb-0.5">Direct Email</h4>
-                <a href={`https://mail.google.com/mail/?view=cm&to=${email}&su=Hello%20Arpit%20-%20From%20Portfolio`} target="_blank" rel="noreferrer" className="text-white hover:text-primary transition-colors text-sm font-medium break-all">{email}</a>
+                <a href={`mailto:${email}?subject=Hello%20Arpit%20-%20From%20Portfolio`} className="text-white hover:text-primary transition-colors text-sm font-medium break-all">{email}</a>
               </div>
             </div>
 
@@ -177,6 +177,7 @@ export default function Contact() {
 
               <button 
                 type="submit" 
+                aria-live="polite"
                 disabled={status === "submitting" || !WEB3FORMS_ACCESS_KEY}
                 className={`w-full font-bold rounded-xl px-4 py-3.5 transition-all disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm shadow-lg cursor-pointer ${
                   status === "success"

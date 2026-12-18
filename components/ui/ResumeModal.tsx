@@ -1,25 +1,59 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Download } from "lucide-react";
 import { useResumeModal } from "@/lib/resume-context";
 
 export default function ResumeModal() {
   const { isOpen, closeResume } = useResumeModal();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeResume();
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    document.body.style.overflow = "hidden";
+
+    const dialog = dialogRef.current;
+    const focusable = () => dialog?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+    );
+
+    dialog?.querySelector<HTMLElement>("[data-resume-close]")?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeResume();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const items = Array.from(focusable() ?? []);
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-    }
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocusedRef.current?.focus();
     };
   }, [isOpen, closeResume]);
 
@@ -35,6 +69,10 @@ export default function ResumeModal() {
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-dialog-title"
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
@@ -43,7 +81,7 @@ export default function ResumeModal() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-surface/90">
               <div className="flex items-center gap-2 sm:gap-3">
-                <span className="font-semibold text-white text-base sm:text-lg">Arpit&apos;s Resume</span>
+                <span id="resume-dialog-title" className="font-semibold text-white text-base sm:text-lg">Arpit&apos;s Resume</span>
                 <span className="text-[11px] sm:text-xs bg-primary/20 text-primary px-2.5 py-0.5 rounded-full font-medium border border-primary/30">
                   PDF Preview
                 </span>
@@ -68,7 +106,8 @@ export default function ResumeModal() {
                 </a>
                 <button
                   onClick={closeResume}
-                  className="text-textMuted hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                  data-resume-close
+                  className="text-textMuted hover:text-white p-2.5 rounded-lg hover:bg-white/10 transition-colors"
                   aria-label="Close modal"
                 >
                   <X size={20} />

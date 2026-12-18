@@ -13,9 +13,9 @@ export default function Footer() {
           </p>
         </div>
         <div className="flex items-center gap-6">
-          <a href={github} target="_blank" rel="noreferrer" className="text-textMuted hover:text-white transition-colors"><Github size={20} /></a>
-          <a href={linkedin} target="_blank" rel="noreferrer" className="text-textMuted hover:text-white transition-colors"><Linkedin size={20} /></a>
-          <a href={`https://mail.google.com/mail/?view=cm&to=${email}&su=Hello%20Arpit%20-%20From%20Portfolio`} target="_blank" rel="noreferrer" className="text-textMuted hover:text-white transition-colors" title={`Email ${email}`}><Mail size={20} /></a>
+          <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="text-textMuted hover:text-white transition-colors"><Github size={20} /></a>
+          <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="text-textMuted hover:text-white transition-colors"><Linkedin size={20} /></a>
+          <a href={`mailto:${email}?subject=Hello%20Arpit%20-%20From%20Portfolio`} aria-label={`Email ${email}`} className="text-textMuted hover:text-white transition-colors" title={`Email ${email}`}><Mail size={20} /></a>
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-6 mt-8 pt-8 border-t border-white/5 text-center md:text-left text-sm text-textMuted">
