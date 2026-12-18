@@ -97,51 +97,44 @@ export const PORTFOLIO_DATA = {
     {
       title: "AI Interview Preparation Platform",
       category: "Full Stack / Generative AI",
-      description: "Full-stack platform empowering candidates with automated AI interview reports, resume optimization, mock interviews, career roadmaps, real-time chatbot assistance, PDF export, and JWT authentication. Deployed across Vercel and Render.",
-      stack: ["React.js", "Node.js", "Express.js", "MongoDB", "OpenRouter API", "JWT Auth"],
-      liveUrl: "https://ai-interview-preparation-platform-kappa.vercel.app",
+      description: "Personalized interview preparation with resume-aware mock interviews, coding practice, feedback reports, and career planning.",
+      problem: "Generic question banks rarely reflect a candidate's background or the role they are applying for.",
+      realWorldUse: "Candidates can prepare from a target job description, rehearse technical and behavioral rounds, practice coding, and review feedback before applying.",
+      stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "OpenRouter AI"],
+      liveUrl: "https://ai-interview-preparation-platform-kappa.vercel.app/",
       githubUrl: "https://github.com/arpitdaksh/AI-Interview-Preparation-Platform"
     },
     {
-      title: "Weather Dashboard",
-      category: "Frontend / API Integration",
-      description: "Responsive weather dashboard delivering real-time weather metrics, temperature readings, humidity, and forecasts with dynamic UI updates across all mobile and desktop devices.",
-      stack: ["JavaScript ES6+", "HTML5", "CSS3", "Weather API", "Tailwind CSS"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/arpitdaksh/Weather-Dashboard"
-    },
-    {
-      title: "Netflix Clone",
-      category: "Frontend / UI Design",
-      description: "Pixel-perfect Netflix-like user interface with responsive layouts, promotional banners, multi-category movie sections, and seamless cross-device compatibility.",
-      stack: ["HTML5", "CSS3", "JavaScript"],
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Pathwise – Clinical Symptom Triage",
+      title: "Pathwise - Clinical Symptom Triage",
       category: "Healthcare AI / Full Stack",
-      description: "ML-powered clinical symptom triage prototype providing ranked condition assessments, confidence scores, and safety-based triage recommendations. (Prototype only).",
-      stack: ["Python", "Flask", "Scikit-learn", "JavaScript", "SQLite"],
-      liveUrl: "https://pathwise-clinical-triage.onrender.com",
+      description: "A clinical triage prototype that organizes reported symptoms into ranked possibilities and safety-oriented next steps.",
+      problem: "People may need help structuring symptom information and understanding when to seek professional care.",
+      realWorldUse: "Users can review a triage summary, symptom history, and nearby care options. This prototype does not diagnose or replace a clinician.",
+      stack: ["Python", "Flask", "React.js", "Scikit-learn", "Pandas", "SQLite", "Mapbox"],
+      liveUrl: "https://pathwise-clinical-triage.onrender.com/",
       githubUrl: "https://github.com/arpitdaksh/pathwise-clinical-triage"
     },
     {
-      title: "Local AI Video Assistant",
-      category: "Generative AI / RAG",
-      description: "Python application enabling interactive video analysis through Whisper transcription, summarization, and retrieval-augmented conversational Q&A.",
-      stack: ["Python 3.11", "Streamlit", "Mistral AI", "Whisper", "RAG"],
-      liveUrl: "Local App",
-      githubUrl: "#"
+      title: "Weather Dashboard",
+      category: "Frontend / Weather Data",
+      description: "A responsive dashboard for current conditions, seven-day forecasts, and interactive maps using live Open-Meteo data.",
+      problem: "Weather and forecast information for different cities is often spread across separate tools and views.",
+      realWorldUse: "Search a city or use the browser's location feature to check conditions and forecast details, then explore temperatures on the map.",
+      stack: ["JavaScript", "HTML", "CSS", "Leaflet", "Open-Meteo API"],
+      liveUrl: "https://arpitdaksh.github.io/Weather-Dashboard/",
+      githubUrl: "https://github.com/arpitdaksh/Weather-Dashboard"
     },
     {
-      title: "MediSense AI",
-      category: "Healthcare AI / Hackathon",
-      description: "SIH SIET team project for AI-powered healthcare assessment. Led Frontend Development and UI/UX Design.",
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      liveUrl: "Development Phase",
-      githubUrl: "#"
+      title: "AeroGuard AI - Air Quality Monitoring",
+      category: "Environmental AI / Machine Learning",
+      description: "An air-quality dashboard combining standards-based AQI calculations, machine-learning forecasts, live city readings, and activity guidance.",
+      problem: "Pollutant readings are difficult to compare and translate into clear plans for outdoor activity.",
+      realWorldUse: "Check a city's AQI, compare CPCB and US EPA readings, explore forecasts and what-if scenarios, and review activity-specific guidance.",
+      stack: ["Python", "Flask", "Scikit-learn", "Open-Meteo API", "Tailwind CSS", "JavaScript", "Gemini API"],
+      liveUrl: "https://aeroguard-aqi-app.onrender.com/",
+      githubUrl: "https://github.com/arpitdaksh/AeroGuard-AQI"
     }
   ]
 };
+
 
