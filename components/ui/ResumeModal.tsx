@@ -53,7 +53,9 @@ export default function ResumeModal() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
-      if (previouslyFocusedRef.current?.isConnected) {
+      if (previouslyFocusedRef.current &&
+        previouslyFocusedRef.current !== document.body &&
+        previouslyFocusedRef.current.isConnected) {
         previouslyFocusedRef.current.focus();
       } else {
         document.querySelector<HTMLElement>('[aria-label="Toggle menu"]')?.focus();
