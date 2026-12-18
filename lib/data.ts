@@ -100,7 +100,7 @@ export const PORTFOLIO_DATA = {
       description: "Full-stack platform empowering candidates with automated AI interview reports, resume optimization, mock interviews, career roadmaps, real-time chatbot assistance, PDF export, and JWT authentication. Deployed across Vercel and Render.",
       stack: ["React.js", "Node.js", "Express.js", "MongoDB", "OpenRouter API", "JWT Auth"],
       liveUrl: "https://ai-interview-preparation-platform-kappa.vercel.app",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "https://github.com/arpitdaksh/AI-Interview-Preparation-Platform"
     },
     {
       title: "Weather Dashboard",
@@ -108,7 +108,7 @@ export const PORTFOLIO_DATA = {
       description: "Responsive weather dashboard delivering real-time weather metrics, temperature readings, humidity, and forecasts with dynamic UI updates across all mobile and desktop devices.",
       stack: ["JavaScript ES6+", "HTML5", "CSS3", "Weather API", "Tailwind CSS"],
       liveUrl: "#",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "https://github.com/arpitdaksh/Weather-Dashboard"
     },
     {
       title: "Netflix Clone",
@@ -116,7 +116,7 @@ export const PORTFOLIO_DATA = {
       description: "Pixel-perfect Netflix-like user interface with responsive layouts, promotional banners, multi-category movie sections, and seamless cross-device compatibility.",
       stack: ["HTML5", "CSS3", "JavaScript"],
       liveUrl: "#",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "#"
     },
     {
       title: "Pathwise – Clinical Symptom Triage",
@@ -124,7 +124,7 @@ export const PORTFOLIO_DATA = {
       description: "ML-powered clinical symptom triage prototype providing ranked condition assessments, confidence scores, and safety-based triage recommendations. (Prototype only).",
       stack: ["Python", "Flask", "Scikit-learn", "JavaScript", "SQLite"],
       liveUrl: "https://pathwise-clinical-triage.onrender.com",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "https://github.com/arpitdaksh/pathwise-clinical-triage"
     },
     {
       title: "Local AI Video Assistant",
@@ -132,7 +132,7 @@ export const PORTFOLIO_DATA = {
       description: "Python application enabling interactive video analysis through Whisper transcription, summarization, and retrieval-augmented conversational Q&A.",
       stack: ["Python 3.11", "Streamlit", "Mistral AI", "Whisper", "RAG"],
       liveUrl: "Local App",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "#"
     },
     {
       title: "MediSense AI",
@@ -140,7 +140,8 @@ export const PORTFOLIO_DATA = {
       description: "SIH SIET team project for AI-powered healthcare assessment. Led Frontend Development and UI/UX Design.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       liveUrl: "Development Phase",
-      githubUrl: "https://github.com/arpitdaksh"
+      githubUrl: "#"
     }
   ]
 };
+
