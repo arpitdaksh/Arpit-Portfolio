@@ -16,6 +16,11 @@ export default function Contact() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus("error");
+      return;
+    }
+
     setStatus("submitting");
 
     try {
@@ -117,6 +122,12 @@ export default function Contact() {
           <div className="lg:col-span-7 bg-background/50 border border-white/5 p-6 sm:p-8 rounded-2xl flex flex-col justify-between">
             <h3 className="text-xl font-bold text-white mb-4">Send a Message</h3>
             
+            {!WEB3FORMS_ACCESS_KEY && (
+              <p className="mb-4 rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-textMuted">
+                The message form needs a Web3Forms access key. Please use the direct email link while the form is being configured.
+              </p>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -166,7 +177,7 @@ export default function Contact() {
 
               <button 
                 type="submit" 
-                disabled={status === "submitting"}
+                disabled={status === "submitting" || !WEB3FORMS_ACCESS_KEY}
                 className={`w-full font-bold rounded-xl px-4 py-3.5 transition-all disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm shadow-lg cursor-pointer ${
                   status === "success"
                     ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-400"
@@ -200,4 +211,6 @@ export default function Contact() {
     </section>
   );
 }
+
+
 
